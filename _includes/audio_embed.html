@@ -1,19 +1,11 @@
 
 {% assign audio_url = include.audio %}
-{% assign audio_id = audio_url
-  | split: '/d/'
-  | last
-  | split: '/'
-  | first
-  | split: '?'
-  | first
-%}
 
 <div class="audio-player">
   <audio controls preload="metadata">
     <source
-      src="https://drive.google.com/uc?export=download&id={{ audio_id }}"
-      type="audio/mpeg">
+      src="{{ audio_url }}"
+      type="audio/wav">
     Your browser does not support HTML5 audio.
   </audio>
 </div>
@@ -29,4 +21,3 @@
   width: 100%;
 }
 </style>
-
